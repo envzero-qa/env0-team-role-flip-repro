@@ -32,7 +32,7 @@ resource "env0_custom_role" "elevated" {
 resource "env0_team_project_assignment" "elevated" {
   for_each = {
     for k, v in local.project_ids : k => v
-    if !contains(local.excluded_projects, v)
+    if !contains(local.excluded_projects, k)
   }
 
   team_id        = data.env0_team.platform.id
